@@ -1,0 +1,40 @@
+@font-face {
+  font-family: 'icomoon';
+  src: url('/media/fonts/icomoon.eot?40wk2j');
+  src: url('/media/fonts/icomoon.eot?40wk2j#iefix') format('embedded-opentype'),
+    url('/media/fonts/icomoon.ttf?40wk2j') format('truetype'),
+    url('/media/fonts/icomoon.woff?40wk2j') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+[class^="icon-"], [class*=" icon-"] {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: 'icomoon' !important;
+  speak: none;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-mail:before {
+  content: "\e90d";
+}
+.icon-facebook:before {
+  content: "\ea91";
+}
+.icon-instagram:before {
+  content: "\ea92";
+}
+.icon-twitter:before {
+  content: "\ea96";
+}
+.icon-linkedin:before {
+  content: "\eaca";
+}

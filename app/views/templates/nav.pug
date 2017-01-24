@@ -1,0 +1,17 @@
+mixin nav-item(name, url, mobile)
+  if mobile
+    li.mobile-btn
+      button()= name
+  else if name == pageTitle
+    li.active
+      a(href=url class="active")= name
+  else
+    li
+      a()= name
+
+nav.d-flex.align-items-center
+  ul
+    +nav-item('About', '/about')
+    +nav-item('Services', '/services')
+    +nav-item('Blog', '/blog')
+    +nav-item('Menu', '#', true)

@@ -1,0 +1,73 @@
+@import 'variables';
+
+$dark: #3E3F44;
+
+#footer {
+  color: $gray-lighter;
+  padding: 2rem 0;
+  font-size: 0.9rem;
+  background: $dark;
+  padding: 1rem 0;
+  display: flex;
+  height: 80px;
+  align-items: center;
+  .social {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    nav a {
+      opacity: 0.8;
+      color: white;
+      font-size: 1.25rem;
+      margin-left: 2rem;
+      margin-left: 2rem;
+      position: relative;
+      display: inline-block;
+      text-decoration: none;
+      transition: opacity 0.2s ease-in-out;
+      &[href*="mailto"] {
+        font-size: 1.4rem;
+        vertical-align: top;
+      }
+    }
+    nav a:hover,
+    nav a:focus {
+      opacity: 1;
+    }
+  }
+}
+
+@media (min-width: $md) {
+  [data-hint]:hover::after {
+    visibility: visible;
+    opacity: 1;
+    transition-delay: 100ms;
+    -webkit-transform: translateX(-50%) translateY(-8px);
+    -ms-transform: translateX(-50%) translateY(-8px);
+    transform: translateX(-50%) translateY(-8px);
+  }
+  [data-hint]:after {
+    content: attr(data-hint);
+    background: $gray;
+    color: #FFF;
+    padding: 8px 10px;
+    font-size: 0.9rem;
+    line-height: 1;
+    white-space: nowrap;
+    position: absolute;
+    -webkit-transform: translate3d(0,0,0);
+    transform: translate3d(0,0,0);
+    visibility: hidden;
+    opacity: 0;
+    z-index: 10;
+    pointer-events: none;
+    transition: 0.3s ease;
+    transition-delay: 0ms;
+    bottom: 110%;
+    left: 50%;
+    -webkit-transform: translateX(-50%);
+    -ms-transform: translateX(-50%);
+    transform: translateX(-50%);
+  }
+}
