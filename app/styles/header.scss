@@ -84,8 +84,24 @@
       letter-spacing: 1px;
       position: relative;
       border-radius: $br;
+      font-weight: 600;
+      text-transform: uppercase;
       padding: 0.5rem 0.8rem;
       border: 2px solid $gray-light;
+    }
+  }
+}
+
+@media (min-width: $sm) {
+  #header {
+    .logo,
+    nav {
+      li {
+        display: inline-block;
+        &.mobile-btn {
+          display: none;
+        }
+      }
     }
   }
 }
@@ -95,12 +111,6 @@
     .logo,
     nav {
       margin: 0;
-      li {
-        display: inline-block;
-        &.mobile-btn {
-          display: none;
-        }
-      }
     }
   }
 }
