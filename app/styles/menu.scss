@@ -22,24 +22,38 @@ main {
     z-index: 900;
     background: white;
   }
-  .menu-wrapper {
-    height: 22rem;
-    z-index: 1000;
-    background: $orange;
-    &::after {
-      background: $orange;
-      content: '';
-      display: block;
-      height: 50%;
-      left: 0;
-      position: absolute;
-      right: 0;
-      z-index: -1;
-      bottom: 0;
-      transform: skewY(-7.5deg);
-      transform-origin: 100%;
-      -webkit-backface-visibility: hidden;
+  .color-bar {
+    height: 0.6rem;
+    background: white;
+    & > div {
+      height: 100%;
+      width: 16.66%;
+      float: left;
+      display: inline-block;
     }
+    .blue {
+      background: $blue;
+    }
+    .teal {
+      background: $teal;
+    }
+    .green {
+      background: $green;
+    }
+    .limegreen {
+      background: $limegreen;
+    }
+    .orange {
+      background: $orange;
+    }
+    .red {
+      background: $red;
+    }
+  }
+  .menu-wrapper {
+    height: 24rem;
+    z-index: 1000;
+    background: $gray-darker;
     .menu-inner {
       min-height: 100%;
       display: flex;
@@ -49,11 +63,9 @@ main {
       display: block;
       padding-top: 1.5rem;
       .logo {
-        // background-image: url('/media/logo-white.svg');
-        background-repeat: no-repeat;
         margin-left: 1.5rem;
-        height: 2.5rem;
         width: 7.5rem;
+        height: auto;
         display: block;
       }
     }

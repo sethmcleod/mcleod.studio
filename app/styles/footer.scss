@@ -5,8 +5,10 @@ $dark: #1f1f1f;
 #footer {
   color: $gray-lighter;
   text-align: center;
+  background: $gray-darker;
   .color-bar {
     height: 0.6rem;
+    background: white;
     & > div {
       height: 100%;
       width: 16.66%;
@@ -33,22 +35,18 @@ $dark: #1f1f1f;
     }
   }
   .footer-top {
-    background: $dark;
-    padding: 3rem;
+    width: 100%;
+    padding: 3rem 0;
     display: flex;
     justify-content: space-between;
-    .col {
-      flex-basis: 33.33%;
-      text-align: center;
+    .half {
+      flex-basis: 50%;
       display: flex;
       align-items: center;
       &:nth-of-type(1) {
         justify-content: flex-start;
       }
       &:nth-of-type(2) {
-        justify-content: center;
-      }
-      &:nth-of-type(3) {
         justify-content: flex-end;
       }
     }
@@ -93,44 +91,25 @@ $dark: #1f1f1f;
     }
   }
   .footer-bottom {
+    width: 100%;
     color: lightgray;
-    background: $dark;
+    background: $gray-darker;
     font-size: 0.9rem;
     padding: 1.5rem 0;
   }
 }
 
-@media (max-width: $sm) {
+@media (max-width: $md) {
   #footer .footer-top {
     padding: 3rem 2rem 2.5rem;
     flex-direction: column;
-    .col {
+    .half {
       flex-basis: 100%;
       &:nth-of-type(1) {
         display: none;
       }
       &:nth-of-type(2) {
-        order: 2;
-      }
-      &:nth-of-type(3) {
-        order: 1;
         justify-content: center;
-        margin-bottom: 1.5rem;
-      }
-    }
-  }
-}
-
-@media (min-width: $sm) and (max-width: $md) {
-  #footer .footer-top {
-    flex-basis: 50%;
-    padding: 3rem 2rem 2.5rem;
-    .col {
-      &:nth-of-type(1) {
-        display: none;
-      }
-      &:nth-of-type(2) {
-        justify-content: flex-start;
       }
     }
   }

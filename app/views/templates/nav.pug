@@ -1,17 +1,17 @@
-mixin nav-item(name, url, mobile)
+mixin nav-item(name, url, color, mobile)
   if mobile
     li.mobile-btn
       button()= name
   else if name == pageTitle
     li.active
-      a(href=url class="active")= name
+      a(href=url class="active " + color)= name
   else
     li
-      a()= name
+      a(href=url class=color)= name
 
 nav.d-flex.align-items-center
   ul
-    +nav-item('About', '/about')
-    +nav-item('Services', '/services')
-    +nav-item('Blog', '/blog')
-    +nav-item('Menu', '#', true)
+    +nav-item('Work', '/work', 'teal')
+    +nav-item('Team', '/team', 'limegreen')
+    +nav-item('Blog', '/blog', 'orange')
+    +nav-item('Menu', '#', '', true)

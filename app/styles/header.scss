@@ -4,11 +4,9 @@
   padding-top: 1.5rem;
   padding-bottom: 1.5rem;
   .logo {
-    // background-image: url('/media/logo.svg');
-    background-repeat: no-repeat;
     margin-left: 1.5rem;
-    height: 2.5rem;
     width: 7.5rem;
+    height: auto;
   }
   nav {
     margin-right: 1.5rem;
@@ -25,15 +23,34 @@
       display: inline-block;
     }
     a {
-      color: $gray;
+      color: $gray-light;
       text-decoration: none;
       line-height: 1;
-      font-size: 1.05rem;
+      font-weight: 600;
+      font-size: 1rem;
       position: relative;
+      letter-spacing: 1px;
+      text-transform: uppercase;
       transition: color 0.2s ease-in-out;
-      &.active {
-        color: $gray;
+      &.blue::after {
+        background: $blue;
       }
+      &.teal::after {
+        background: $teal;
+      }
+      &.limegreen::after {
+        background: $limegreen;
+      }
+      &.green::after {
+        background: $green;
+      }
+      &.orange::after {
+        background: $orange;
+      }
+      &.red::after {
+        background: $red;
+      }
+      &.active,
       &:hover,
       &:focus {
         outline: none;
@@ -52,7 +69,6 @@
         height: 2px;
         position: relative;
         top: 2px;
-        background: $orange;
         content: '';
       }
     }

@@ -14,9 +14,17 @@ nav#menu(aria-hidden="true")
     .menu-inner
       .menu-header
         a(href="/" class="logo" aria-label="Mcleod Studio homepage")
+          img(src="/media/logo-1-white.svg" alt="Mcleod Studio")
         button.close &times;
       ul
-        +nav-item('About', '/')
-        +nav-item('Services', '/')
-        +nav-item('Blog', '/')
+        +nav-item('Work', '/work')
+        +nav-item('Team', '/team')
+        +nav-item('Blog', '/blog')
+    .color-bar
+      .blue
+      .teal
+      .green
+      .limegreen
+      .orange
+      .red
   .overlay

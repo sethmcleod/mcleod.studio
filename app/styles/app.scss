@@ -21,9 +21,9 @@ body {
   min-height: 100%;
   height: auto;
   /* Negative indent footer by its height */
-  margin: 0 auto -160px;
+  margin: 0 auto -116px;
   /* Pad bottom by footer height */
-  padding: 0 0 160px;
+  padding: 0 0 116px;
 }
 .hidden {
   display: none;
@@ -64,19 +64,19 @@ h1 {
 /* colors */
 
 .red {
-  color: #CE4B27 !important;
+  color: #CE4B27;
 }
 .orange {
-  color: #F36D21 !important;
+  color: #F36D21;
 }
 .yellow {
-  color: #F7ED4A !important;
+  color: #F7ED4A;
 }
 .green {
-  color: #279474 !important;
+  color: #279474;
 }
 .blue {
-  color: #44ABDB !important;
+  color: #44ABDB;
 }
 
 
@@ -91,13 +91,6 @@ button, input, optgroup, select, textarea {
 
 
 /* media queries */
-
-@media (min-width: $sm) {
-  .wrap {
-    margin: 0 auto -116px;
-    padding: 0 0 116px;
-  }
-}
 
 @media (min-width: $md) {
   html {
