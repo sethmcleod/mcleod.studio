@@ -75,8 +75,8 @@ module.exports = function(grunt) {
           {
             expand: true,
             cwd: 'app',
-            src: ['app/bower_components/jquery/dist/jquery.min.js'],
-            dest: '.tmp/scripts/jquery.min.js',
+            src: ['app/bower_components/jquery/dist/jquery.slim.min.js'],
+            dest: '.tmp/scripts/jquery.slim.min.js',
           },
         ],
       },
