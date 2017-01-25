@@ -1,73 +1,137 @@
 @import 'variables';
 
-$dark: #3E3F44;
+$dark: #1f1f1f;
 
 #footer {
   color: $gray-lighter;
-  padding: 2rem 0;
-  font-size: 0.9rem;
-  background: $dark;
-  padding: 1rem 0;
-  display: flex;
-  height: 80px;
-  align-items: center;
+  text-align: center;
+  .color-bar {
+    height: 0.6rem;
+    & > div {
+      height: 100%;
+      width: 16.66%;
+      float: left;
+      display: inline-block;
+    }
+    .blue {
+      background: $blue;
+    }
+    .teal {
+      background: $teal;
+    }
+    .green {
+      background: $green;
+    }
+    .limegreen {
+      background: $limegreen;
+    }
+    .orange {
+      background: $orange;
+    }
+    .red {
+      background: $red;
+    }
+  }
+  .footer-top {
+    background: $dark;
+    padding: 3rem;
+    display: flex;
+    justify-content: space-between;
+    .col {
+      flex-basis: 33.33%;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      &:nth-of-type(1) {
+        justify-content: flex-start;
+      }
+      &:nth-of-type(2) {
+        justify-content: center;
+      }
+      &:nth-of-type(3) {
+        justify-content: flex-end;
+      }
+    }
+  }
+  .logo {
+    opacity: 0.9;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity 0.25s ease;
+    &:hover,
+    &:focus {
+      opacity: 1;
+    }
+    img {
+      width: 100%;
+      height: auto;
+      max-width: 200px;
+    }
+  }
   .social {
     width: 100%;
     display: flex;
+    max-width: 12rem;
     align-items: center;
     justify-content: space-between;
-    nav a {
+    a {
       opacity: 0.8;
       color: white;
-      font-size: 1.25rem;
-      margin-left: 2rem;
-      margin-left: 2rem;
+      font-size: 1.5rem;
       position: relative;
       display: inline-block;
       text-decoration: none;
       transition: opacity 0.2s ease-in-out;
       &[href*="mailto"] {
-        font-size: 1.4rem;
-        vertical-align: top;
+        font-size: 1.75rem;
+        line-height: 1;
       }
     }
-    nav a:hover,
-    nav a:focus {
+    a:hover,
+    a:focus {
       opacity: 1;
+    }
+  }
+  .footer-bottom {
+    color: lightgray;
+    background: $dark;
+    font-size: 0.9rem;
+    padding: 1.5rem 0;
+  }
+}
+
+@media (max-width: $sm) {
+  #footer .footer-top {
+    padding: 3rem 2rem 2.5rem;
+    flex-direction: column;
+    .col {
+      flex-basis: 100%;
+      &:nth-of-type(1) {
+        display: none;
+      }
+      &:nth-of-type(2) {
+        order: 2;
+      }
+      &:nth-of-type(3) {
+        order: 1;
+        justify-content: center;
+        margin-bottom: 1.5rem;
+      }
     }
   }
 }
 
-@media (min-width: $md) {
-  [data-hint]:hover::after {
-    visibility: visible;
-    opacity: 1;
-    transition-delay: 100ms;
-    -webkit-transform: translateX(-50%) translateY(-8px);
-    -ms-transform: translateX(-50%) translateY(-8px);
-    transform: translateX(-50%) translateY(-8px);
-  }
-  [data-hint]:after {
-    content: attr(data-hint);
-    background: $gray;
-    color: #FFF;
-    padding: 8px 10px;
-    font-size: 0.9rem;
-    line-height: 1;
-    white-space: nowrap;
-    position: absolute;
-    -webkit-transform: translate3d(0,0,0);
-    transform: translate3d(0,0,0);
-    visibility: hidden;
-    opacity: 0;
-    z-index: 10;
-    pointer-events: none;
-    transition: 0.3s ease;
-    transition-delay: 0ms;
-    bottom: 110%;
-    left: 50%;
-    -webkit-transform: translateX(-50%);
-    -ms-transform: translateX(-50%);
-    transform: translateX(-50%);
+@media (min-width: $sm) and (max-width: $md) {
+  #footer .footer-top {
+    flex-basis: 50%;
+    padding: 3rem 2rem 2.5rem;
+    .col {
+      &:nth-of-type(1) {
+        display: none;
+      }
+      &:nth-of-type(2) {
+        justify-content: flex-start;
+      }
+    }
   }
 }
