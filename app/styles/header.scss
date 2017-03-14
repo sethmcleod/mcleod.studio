@@ -3,25 +3,31 @@
 #header {
   padding-top: 1.5rem;
   padding-bottom: 1.5rem;
+
   .logo {
     margin-left: 1.5rem;
     width: 7.5rem;
     height: auto;
   }
+
   nav {
     margin-right: 1.5rem;
   }
+
   ul {
     padding: 0;
     margin: 0;
     list-style: none;
   }
+
   li {
     display: none;
     margin-left: 3rem;
+
     &.mobile-btn {
       display: inline-block;
     }
+
     a {
       color: $gray-light;
       text-decoration: none;
@@ -32,34 +38,43 @@
       letter-spacing: 1px;
       text-transform: uppercase;
       transition: color 0.2s ease-in-out;
+
       &.blue::after {
         background: $blue;
       }
+
       &.teal::after {
         background: $teal;
       }
+
       &.limegreen::after {
         background: $limegreen;
       }
+
       &.green::after {
         background: $green;
       }
+
       &.orange::after {
         background: $orange;
       }
+
       &.red::after {
         background: $red;
       }
+
       &.active,
       &:hover,
       &:focus {
         outline: none;
         color: $gray;
+
         &::after {
           width: 100%;
           margin-left: -50%;
         }
       }
+
       &::after {
         transition: all 0.2s ease;
         left: 50%;
@@ -72,6 +87,7 @@
         content: '';
       }
     }
+
     button {
       color: $gray;
       cursor: pointer;
@@ -98,6 +114,7 @@
     nav {
       li {
         display: inline-block;
+
         &.mobile-btn {
           display: none;
         }

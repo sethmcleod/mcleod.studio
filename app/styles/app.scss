@@ -6,9 +6,11 @@ html,
 body {
   height: 100%;
 }
+
 html {
   font-size: 14px;
 }
+
 body {
   margin: 0;
   padding: 0;
@@ -17,6 +19,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
 .wrap {
   min-height: 100%;
   height: auto;
@@ -25,6 +28,7 @@ body {
   /* Pad bottom by footer height */
   padding: 0 0 116px;
 }
+
 .hidden {
   display: none;
   visibility: hidden;
@@ -36,14 +40,17 @@ body {
 ::-webkit-input-placeholder {
   color: #C6C6C6;
 }
+
 :-moz-placeholder {
   color: #C6C6C6;
   opacity: 1;
 }
+
 ::-moz-placeholder {
   color: #C6C6C6;
   opacity: 1;
 }
+
 :-ms-input-placeholder {
   color: #C6C6C6;
 }
@@ -56,27 +63,10 @@ h2,
 h3 {
   line-height: 1.25;
 }
+
 h1 {
   font-family: 'Bree Serif', Georgia, serif;
   font-weight: 400;
-}
-
-/* colors */
-
-.red {
-  color: #CE4B27;
-}
-.orange {
-  color: #F36D21;
-}
-.yellow {
-  color: #F7ED4A;
-}
-.green {
-  color: #279474;
-}
-.blue {
-  color: #44ABDB;
 }
 
 
@@ -85,6 +75,7 @@ h1 {
 a {
   cursor: pointer;
 }
+
 button, input, optgroup, select, textarea {
   font-family: inherit;
 }
@@ -96,10 +87,12 @@ button, input, optgroup, select, textarea {
   html {
     font-size: 16px;
   }
+
   .wrap {
     margin: 0 auto -142px;
     padding: 0 0 142px;
   }
+
   [data-hint]:hover::after {
     visibility: visible;
     opacity: 1;
@@ -108,6 +101,7 @@ button, input, optgroup, select, textarea {
     -ms-transform: translateX(-50%) translateY(-8px);
     transform: translateX(-50%) translateY(-8px);
   }
+
   [data-hint]:after {
     content: attr(data-hint);
     background: $gray;
@@ -143,6 +137,7 @@ button, input, optgroup, select, textarea {
   html {
     font-size: 18px;
   }
+
   .wrap {
     margin: 0 auto -158px;
     padding: 0 0 158px;
@@ -157,6 +152,7 @@ button, input, optgroup, select, textarea {
   padding: 0.75rem 2rem;
   text-align: center;
   z-index: 100;
+
   a {
     color: #3AA3E3;
   }
