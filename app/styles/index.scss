@@ -1,11 +1,30 @@
 #index {
-  .logo {
-    max-width: 16rem;
+  .soon {
+    width: 100%;
+    padding-top: 5%;
+    color: $gray-light;
+    font-family: 'Bree Serif';
+    letter-spacing: 1px;
+    font-size: 3rem;
+    text-align: center;
+  }
+
+  small {
+    color: white;
+    width: 100%;
+    display: block;
+    text-align: center;
   }
 }
 
-// @media (min-width: $md) {
-//   #index {
-//
-//   }
-// }
+@media (min-width: $md) {
+  #index {
+    .soon {
+      font-size: 4rem;
+    }
+
+    small {
+      font-size: 1.5rem;
+    }
+  }
+}
