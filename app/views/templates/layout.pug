@@ -76,44 +76,44 @@ html(lang=lang)
     style.
       .hidden { display:none; }
 
-    body
-      .wrap
-        noscript
-          include nojs
-        include header
-        include menu
+  body
+    .wrap
+      noscript
+        include nojs
+      include header
+      include menu
 
-        main(role="main")
-          block content
+      main(role="main")
+        block content
 
-      include footer
+    include footer
 
-      //- Font imports
-      link(href="https://fonts.googleapis.com/css?family=Bree+Serif|Source+Sans+Pro:400,600" rel="stylesheet")
+    //- Font imports
+    link(href="https://fonts.googleapis.com/css?family=Bree+Serif|Source+Sans+Pro:400,600" rel="stylesheet")
 
-      //- Live reload
-      if dev
-        script(src="//localhost:35729/livereload.js")
+    //- Live reload
+    if dev
+      script(src="//localhost:35729/livereload.js")
 
-      //- Third party
-      include ../3rd-party/google-analytics
+    //- Third party
+    include ../3rd-party/google-analytics
 
-      //- jQuery slim CDN and local fallback
-      script(src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.1.1/jquery.slim.min.js")
-      script.
-        if (typeof jQuery == 'undefined') {
-          document.write(unescape('%3Cscript src="/scripts/jquery.slim.min.js?v="+stamp+" "%3E%3C/script%3E'));
-        }
+    //- jQuery slim CDN and local fallback
+    script(src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.1.1/jquery.slim.min.js")
+    script.
+      if (typeof jQuery == 'undefined') {
+        document.write(unescape('%3Cscript src="/scripts/jquery.slim.min.js?v="+stamp+" "%3E%3C/script%3E'));
+      }
 
-      //- FOUC prevention
-      script.
-        $('html').addClass('hidden');
-        $(document).ready(function() {
-          // show html
-          $('html').removeClass('hidden');
-        });
+    //- FOUC prevention
+    script.
+      $('html').addClass('hidden');
+      $(document).ready(function() {
+        // show html
+        $('html').removeClass('hidden');
+      });
 
-      //- Main script file
-      script(src="/scripts/scripts.min.js?v="+stamp)
+    //- Main script file
+    script(src="/scripts/scripts.min.js?v="+stamp)
 
-      block scripts
+    block scripts
