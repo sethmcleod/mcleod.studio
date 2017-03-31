@@ -104,11 +104,6 @@ module.exports = function(grunt) {
             cwd: 'app',
             src: ['robots.txt', 'favicon.ico'],
             dest: 'dist/',
-          }, {
-            expand: true,
-            cwd: 'app/redirects',
-            src: '*',
-            dest: 'dist/',
           },
         ],
       },
@@ -309,8 +304,8 @@ module.exports = function(grunt) {
   grunt.registerTask('check', ['checkDependencies']);
   grunt.registerTask('build', ['pug:dist', 'htmlmin', 'sass', 'postcss', 'copy:media', 'copy:jquery', 'babel', 'uglify', 'copy:dist']);
   grunt.registerTask('build:dev', ['pug:dev', 'htmlmin', 'sass', 'postcss', 'copy:media', 'copy:jquery', 'babel']);
-  grunt.registerTask('deploy', ['check', 'build', 's3:prod', 'cloudfront:prod', 'slack:prod']);
-  grunt.registerTask('deploy:staging', ['check', 'build', 's3:staging', 'slack:staging']);
+  grunt.registerTask('deploy', ['check', 'clean', 'build', 's3:prod', 'cloudfront:prod', 'slack:prod']);
+  grunt.registerTask('deploy:staging', ['check', 'clean', 'build', 's3:staging', 'slack:staging']);
   grunt.registerTask('serve', ['check', 'clean', 'build:dev', 'open', 'http-server', 'watch']);
   grunt.registerTask('default', ['serve']);
 };
