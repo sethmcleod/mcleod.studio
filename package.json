@@ -6,6 +6,7 @@
   "scripts": {
     "build": "grunt build",
     "deploy": "grunt deploy",
+    "stage": "grunt deploy:staging",
     "start": "grunt",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
@@ -36,6 +37,7 @@
     "grunt-http-server": "2.0.0",
     "grunt-open": "0.2.3",
     "grunt-postcss": "0.8.0",
+    "grunt-slack-webhook": "0.0.5",
     "grunt-svgmin": "4.0.0",
     "jstransformer-babel": "2.1.0",
     "load-grunt-tasks": "3.5.2",

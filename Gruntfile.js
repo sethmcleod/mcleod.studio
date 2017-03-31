@@ -1,6 +1,7 @@
 /* eslint-disable no-var */
 
 var fs, loadGruntTasks, stamp, slice = [].slice;
+var spawn = require('child_process').spawnSync;
 
 fs = require('fs');
 
@@ -13,6 +14,8 @@ module.exports = function(grunt) {
   loadGruntTasks(grunt);
 
   grunt.initConfig({
+    branch: spawn('git', ['rev-parse', '--abbrev-ref', 'HEAD']).stdout.toString().trim(),
+    user: spawn('whoami').stdout.toString().trim(),
     aws: grunt.file.readJSON('credentials.json'),
 
     // By default this processes all .pug files from/to the root directory
@@ -267,18 +270,38 @@ module.exports = function(grunt) {
         access: 'public-read',
         mimeDefault: 'text/html',
       },
-      build: {
+      staging: {
+        bucket: 'mcleod.staging',
+        cwd: 'dist/',
+        src: '**',
+      },
+      prod: {
         cwd: 'dist/',
         src: '**',
       },
     },
 
     cloudfront: {
-      build: {
+      prod: {
         options: {
           distributionId: 'E3IWSYFKOY6NJU',
           invalidations: ['/*'],
         },
+      },
+    },
+
+    slack: {
+      options: {
+        webhook: "https://hooks.slack.com/services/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",
+        channel: '#dev-ops',
+        username: 'deploy-bot',
+        icon_url: 'https://avatars0.githubusercontent.com/u/25093199'
+      },
+      prod: {
+        text: "*<%= user %>* deployed *<%= branch %>* to *production*: http://mcleod.studio.s3-website-us-east-1.amazonaws.com"
+      },
+      staging: {
+        text: "*<%= user %>* deployed *<%= branch %>* to *staging*: http://mcleod.staging.s3-website-us-east-1.amazonaws.com"
       },
     },
   });
@@ -286,7 +309,8 @@ module.exports = function(grunt) {
   grunt.registerTask('check', ['checkDependencies']);
   grunt.registerTask('build', ['pug:dist', 'htmlmin', 'sass', 'postcss', 'copy:media', 'copy:jquery', 'babel', 'uglify', 'copy:dist']);
   grunt.registerTask('build:dev', ['pug:dev', 'htmlmin', 'sass', 'postcss', 'copy:media', 'copy:jquery', 'babel']);
-  grunt.registerTask('deploy', ['check', 'build', 's3:build', 'cloudfront:build']);
+  grunt.registerTask('deploy', ['check', 'build', 's3:prod', 'cloudfront:prod', 'slack:prod']);
+  grunt.registerTask('deploy:staging', ['check', 'build', 's3:staging', 'slack:staging']);
   grunt.registerTask('serve', ['check', 'clean', 'build:dev', 'open', 'http-server', 'watch']);
   grunt.registerTask('default', ['serve']);
 };
