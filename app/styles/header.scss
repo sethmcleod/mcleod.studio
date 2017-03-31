@@ -110,9 +110,6 @@
 
 @media (min-width: $sm) {
   #header {
-    padding-top: 2rem;
-    padding-bottom: 2rem;
-
     .logo,
     nav {
       li {
@@ -128,6 +125,9 @@
 
 @media (min-width: $md) {
   #header {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+
     .logo,
     nav {
       margin: 0;
