@@ -122,7 +122,7 @@ module.exports = function(grunt) {
         ],
       },
       dist: {
-        src: '.tmp/styles/app.css',
+        src: ['.tmp/styles/app.css', '.tmp/styles/bootstrap.css'],
       },
     },
 
