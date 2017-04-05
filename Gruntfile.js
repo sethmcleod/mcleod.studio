@@ -110,37 +110,19 @@ module.exports = function(grunt) {
     },
 
     postcss: {
-      base: {
-        options: {
-          map: true,
-          processors: [
-            require('pixrem')(),
-            require('postcss-nested')(),
-            require('autoprefixer')({
-              browsers: 'last 3 versions',
-            }),
-            require('cssnano')(),
-          ],
-        },
-        dist: {
-          src: '.tmp/styles/base.css',
-        },
+      options: {
+        map: true,
+        processors: [
+          require('pixrem')(),
+          require('postcss-nested')(),
+          require('autoprefixer')({
+            browsers: 'last 3 versions',
+          }),
+          require('cssnano')(),
+        ],
       },
-      app: {
-        options: {
-          map: true,
-          processors: [
-            require('pixrem')(),
-            require('postcss-nested')(),
-            require('autoprefixer')({
-              browsers: 'last 3 versions',
-            }),
-            require('cssnano')(),
-          ],
-        },
-        dist: {
-          src: '.tmp/styles/app.css',
-        },
+      dist: {
+        src: '.tmp/styles/app.css',
       },
     },
 
