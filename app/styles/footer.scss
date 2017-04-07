@@ -30,16 +30,16 @@ $dark: #1f1f1f;
       background: $green;
     }
 
-    .limegreen {
-      background: $limegreen;
-    }
-
     .orange {
       background: $orange;
     }
 
     .red {
       background: $red;
+    }
+
+    .purple {
+      background: $purple;
     }
   }
 
@@ -81,7 +81,7 @@ $dark: #1f1f1f;
       max-width: 200px;
     }
   }
-  
+
   .social {
     width: 100%;
     display: flex;

@@ -47,10 +47,6 @@
         background: $teal;
       }
 
-      &.limegreen::after {
-        background: $limegreen;
-      }
-
       &.green::after {
         background: $green;
       }
@@ -61,6 +57,10 @@
 
       &.red::after {
         background: $red;
+      }
+
+      &.purple::after {
+        background: $purple;
       }
 
       &.active,
