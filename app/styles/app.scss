@@ -1,6 +1,6 @@
 @import 'variables';
 
-/* base styles */
+// base styles
 
 html,
 body {
@@ -20,43 +20,8 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-.wrap {
-  min-height: 100%;
-  height: auto;
-  /* Negative indent footer by its height */
-  margin: 0 auto -116px;
-  /* Pad bottom by footer height */
-  padding: 0 0 116px;
-}
 
-.hidden {
-  display: none;
-  visibility: hidden;
-}
-
-
-/* input placeholders */
-
-::-webkit-input-placeholder {
-  color: #C6C6C6;
-}
-
-:-moz-placeholder {
-  color: #C6C6C6;
-  opacity: 1;
-}
-
-::-moz-placeholder {
-  color: #C6C6C6;
-  opacity: 1;
-}
-
-:-ms-input-placeholder {
-  color: #C6C6C6;
-}
-
-
-/* typography */
+// typography
 
 h1,
 h2,
@@ -70,66 +35,30 @@ h1 {
 }
 
 
-/* misc elements */
+// misc elements
 
 a {
   cursor: pointer;
 }
 
-button, input, optgroup, select, textarea {
+button,
+input,
+optgroup,
+select,
+textarea {
   font-family: inherit;
 }
 
+.wrapper {
+  
+}
 
-/* media queries */
+
+// media queries
 
 @media (min-width: $md) {
   html {
     font-size: 16px;
-  }
-
-  .wrap {
-    margin: 0 auto -142px;
-    padding: 0 0 142px;
-  }
-
-  [data-hint]:hover::after {
-    visibility: visible;
-    opacity: 1;
-    transition-delay: 100ms;
-    -webkit-transform: translateX(-50%) translateY(-8px);
-    -ms-transform: translateX(-50%) translateY(-8px);
-    transform: translateX(-50%) translateY(-8px);
-  }
-
-  [data-hint]:after {
-    content: attr(data-hint);
-    background: $gray;
-    color: #FFF;
-    padding: 8px 10px;
-    font-size: 1rem;
-    line-height: 1;
-    white-space: nowrap;
-    position: absolute;
-    -webkit-transform: translate3d(0,0,0);
-    transform: translate3d(0,0,0);
-    visibility: hidden;
-    opacity: 0;
-    z-index: 10;
-    pointer-events: none;
-    transition: 0.3s ease;
-    transition-delay: 0ms;
-    bottom: 110%;
-    left: 50%;
-    -webkit-transform: translateX(-50%);
-    -ms-transform: translateX(-50%);
-    transform: translateX(-50%);
-  }
-}
-
-@media (min-width: $lg) {
-  h1 {
-    font-size: 3rem;
   }
 }
 
@@ -137,34 +66,14 @@ button, input, optgroup, select, textarea {
   html {
     font-size: 18px;
   }
-
-  .wrap {
-    margin: 0 auto -158px;
-    padding: 0 0 158px;
-  }
 }
 
-/* misc ui styles */
-#nojs_banner {
-  background: #FFFCE0;
-  border-bottom: 1px solid #DFA941;
-  font-size: 1rem;
-  padding: 0.75rem 2rem;
-  text-align: center;
-  z-index: 100;
+// font imports
+// @import 'icons';
 
-  a {
-    color: #3AA3E3;
-  }
-}
-
-/* font imports */
-@import 'icons';
-
-/* template styles */
+// template styles
 @import 'header';
-@import 'menu';
 @import 'footer';
 
-/* page styles */
+// page styles
 @import 'index';

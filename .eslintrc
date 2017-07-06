@@ -50,9 +50,5 @@
     ],
     "class-methods-use-this": 0,
     "require-yield": 0
-  },
-  "globals": {
-    "$": true,
-    "jQuery": true,
   }
 }

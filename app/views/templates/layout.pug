@@ -1,15 +1,16 @@
 block vars
-  - title = 'Mcleod Studio'
-  - description = 'Web design and development'
+  - title = 'Seth Mcleod'
+  - description = 'Hello, my name is Seth. I design and build quality experiences.'
   - robots = 'index, follow'
-  - ogTitle = 'Mcleod Studio'
-  - ogSiteName = 'Mcleod Studio'
-  - ogDescription = 'Web design and development'
-  - twitterTitle = 'Mcleod Studio'
-  - twitterDescription = 'Web design and development'
+  - ogTitle = 'Seth Mcleod'
+  - ogSiteName = 'Seth Mcleod'
+  - ogDescription = 'Hello, my name is Seth. I design and build quality experiences.'
+  - twitterTitle = 'Seth Mcleod'
+  - twitterDescription = 'Hello, my name is Seth. I design and build quality experiences.'
   - twitterHandle = '@mcleodstudio'
-  - author = 'Mcleod Studio'
+  - author = 'Seth Mcleod'
   - lang = 'en'
+  - pageTitle = 'home'
 
 doctype html
 
@@ -69,20 +70,10 @@ html(lang=lang)
     meta(name="msapplication-square310x310logo", content="/media/icons/mstile-310x310.png?v="+stamp)
     meta(name="theme-color", content="#ffffff")
 
-    //- FOUC prevention
-    style.
-      .hidden { display:none; }
-
-  body
-    .wrap
-      noscript
-        include nojs
-      include header
-      include menu
-
-      main(role="main")
-        block content
-
+  body(class="page-" + pageTitle)
+    include header
+    main(role="main")
+      block content
     include footer
 
     //- Font imports
@@ -94,21 +85,6 @@ html(lang=lang)
 
     //- Third party
     include ../3rd-party/google-analytics
-
-    //- jQuery slim CDN and local fallback
-    script(src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.1.1/jquery.slim.min.js")
-    script.
-      if (typeof jQuery == 'undefined') {
-        document.write(unescape('%3Cscript src="/scripts/jquery.slim.min.js?v="+stamp+" "%3E%3C/script%3E'));
-      }
-
-    //- FOUC prevention
-    script.
-      $('html').addClass('hidden');
-      $(document).ready(function() {
-        // show html
-        $('html').removeClass('hidden');
-      });
 
     //- Main script file
     script(src="/scripts/main.min.js?v="+stamp)

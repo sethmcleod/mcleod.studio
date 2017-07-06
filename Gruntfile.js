@@ -65,7 +65,6 @@ module.exports = function(grunt) {
     sass: {
       dist: {
         files: {
-          '.tmp/styles/bootstrap.css': 'app/styles/bootstrap/bootstrap.scss',
           '.tmp/styles/app.css': 'app/styles/app.scss',
         },
       },
@@ -79,16 +78,6 @@ module.exports = function(grunt) {
             cwd: 'app',
             src: ['media/**/*'],
             dest: '.tmp/',
-          },
-        ],
-      },
-      jquery: {
-        files: [
-          {
-            expand: true,
-            cwd: 'app',
-            src: ['app/bower_components/jquery/dist/jquery.slim.min.js'],
-            dest: '.tmp/scripts/jquery.slim.min.js',
           },
         ],
       },
@@ -122,7 +111,7 @@ module.exports = function(grunt) {
         ],
       },
       dist: {
-        src: ['.tmp/styles/app.css', '.tmp/styles/bootstrap.css'],
+        src: ['.tmp/styles/app.css'],
       },
     },
 
@@ -215,13 +204,6 @@ module.exports = function(grunt) {
     },
 
     checkDependencies: {
-      bower: {
-        options: {
-          packageManager: 'bower',
-          install: true,
-          continueAfterInstall: true,
-        },
-      },
       npm: {
         options: {
           packageManager: 'npm',
@@ -284,8 +266,8 @@ module.exports = function(grunt) {
   });
 
   grunt.registerTask('check', ['checkDependencies']);
-  grunt.registerTask('build', ['check', 'clean', 'pug:dist', 'htmlmin', 'sass', 'postcss', 'copy:media', 'copy:jquery', 'babel', 'uglify', 'copy:dist']);
-  grunt.registerTask('build:dev', ['check', 'clean', 'pug:dev', 'htmlmin', 'sass', 'postcss', 'copy:media', 'copy:jquery', 'babel']);
+  grunt.registerTask('build', ['check', 'clean', 'pug:dist', 'htmlmin', 'sass', 'postcss', 'copy:media', 'babel', 'uglify', 'copy:dist']);
+  grunt.registerTask('build:dev', ['check', 'clean', 'pug:dev', 'htmlmin', 'sass', 'postcss', 'copy:media', 'babel']);
   grunt.registerTask('deploy', ['build', 's3:prod', 'cloudfront:prod', 'slack:prod']);
   grunt.registerTask('deploy:staging', ['build', 's3:staging', 'slack:staging']);
   grunt.registerTask('serve', ['build:dev', 'open', 'http-server', 'watch']);
