@@ -45,7 +45,9 @@ a:focus-visible { outline: 3px solid var(--clay); outline-offset: 3px; }
 
 .portrait { aspect-ratio: 4 / 5; object-position: 50% 20%; }
 .details section { display: flow-root; }
-.photo.left ~ ul { display: flow-root; }
+.photo.left ~ ul { padding-left: 0; list-style: none; }
+.photo.left ~ ul li { overflow: hidden; position: relative; padding-left: 1.2rem; }
+.photo.left ~ ul li::before { content: "•"; position: absolute; left: .2rem; color: var(--clay); }
 .photo { width: 42%; margin: .35rem 0 .75rem; }
 .photo.right { float: right; margin-left: 1.25rem; }
 .photo.left { float: left; margin-right: 1.25rem; }
