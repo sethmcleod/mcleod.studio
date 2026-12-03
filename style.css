@@ -44,6 +44,11 @@ a:hover { background: var(--clay); }
 a:focus-visible { outline: 3px solid var(--clay); outline-offset: 3px; }
 
 .portrait { aspect-ratio: 4 / 5; object-position: 50% 20%; }
+.details section { display: flow-root; }
+.photo.left ~ ul { display: flow-root; }
+.photo { width: 42%; margin: .35rem 0 .75rem; }
+.photo.right { float: right; margin-left: 1.25rem; }
+.photo.left { float: left; margin-right: 1.25rem; }
 
 @media (min-width: 52rem) {
   .page { display: grid; grid-template: auto 1fr / 1.1fr 1fr; }
